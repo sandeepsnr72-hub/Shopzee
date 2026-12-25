@@ -1,0 +1,18 @@
+SHOPZEE — START HERE
+
+Your storefront is in index.html. Open it in a browser to preview.
+
+IMPORTANT: This is a free static storefront demo, not a live hosted store. It includes product browsing, search, category filters, cart and a checkout enquiry form. It does not process online payments, store orders in a server, or provide an admin dashboard.
+
+BEFORE PUBLISHING
+1. Open index.html in a text editor.
+2. Find: const STORE={whatsappNumber:"",currency:"₹"};
+3. Your WhatsApp number is already configured: 91 83830 73550.
+4. Replace the sample products in the `products` array with your actual products and selling prices.
+5. The Contact links already open your WhatsApp chat.
+6. Test an order on your own device before sharing the site.
+
+FREE HOSTING
+You can publish the folder using a free static hosting service such as GitHub Pages or Netlify Drop. A custom domain usually costs extra. Hosting providers can change their free-plan terms.
+
+PRODUCT PRICES ARE DEMO PRICES. Confirm supplier costs, delivery, taxes, returns and your margin before selling.
