@@ -1,8 +1,38 @@
-
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="20" fill="#090711"/>
-  <path d="M29 37h42l5 48H24z" fill="#171321" stroke="#e8b94d" stroke-width="3"/>
-  <path d="M39 39V28a11 11 0 0 1 22 0v11" fill="none" stroke="#e8b94d" stroke-width="4"/>
-  <path d="M25 29l9 5 7-12 9 10 10-10 7 12 9-5-4 17H29z" fill="#e8b94d"/>
-  <path d="M65 47H43c-12 0-13 15 0 15h13c13 0 12 15-1 15H35" fill="none" stroke="#b42cff" stroke-width="7" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#251044"/>
+      <stop offset="1" stop-color="#080713"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#fff2b0"/>
+      <stop offset=".5" stop-color="#e8ad42"/>
+      <stop offset="1" stop-color="#9d6418"/>
+    </linearGradient>
+    <linearGradient id="purple" x2="1" y2="1">
+      <stop stop-color="#f0a0ff"/>
+      <stop offset="1" stop-color="#873cff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="100" height="100" rx="25" fill="url(#bg)"/>
+
+  <circle cx="50" cy="50" r="41"
+          fill="none" stroke="#a45aff" opacity=".35" stroke-width="1.5"/>
+
+  <path d="M32 36h36l5 48H27z"
+        fill="#171020" stroke="url(#gold)" stroke-width="3"/>
+
+  <path d="M39 38V29a11 11 0 0 1 22 0v9"
+        fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+
+  <path d="M34 24l9 5 7-12 7 12 9-5-3 13H37z"
+        fill="url(#gold)"/>
+
+  <path d="M62 47H44c-12 0-12 15 0 15h12c12 0 12 15 0 15H37"
+        fill="none" stroke="url(#purple)"
+        stroke-width="7" stroke-linecap="round"/>
+
+  <path d="M20 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"
+        fill="#ffe5a0"/>
 </svg>
