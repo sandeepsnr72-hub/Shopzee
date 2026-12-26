@@ -1,165 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head <link rel="icon" type="image/svg+xml" href="favicon.svg">>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ShopZee - Fashion, electronics and everyday essentials. Order on WhatsApp with Cash on Delivery.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ShopZee - Fashion, electronics and everyday essentials.">
 <title>ShopZee | Everything You Love</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--dark:#171923;--muted:#687080;--accent:#6c4df6;--bg:#f6f7fb;--line:#e8eaf0}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--dark)}
 header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 .nav{max-width:1150px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:-1px}.logo span{color:var(--dark)}
+.logo{font-size:26px;font-weight:800;color:var(--accent)}.logo span{color:var(--dark)}
 nav{display:flex;gap:18px;align-items:center}nav a{color:var(--dark);text-decoration:none;font-weight:600;font-size:14px}
 button,.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
 button:hover,.btn:hover{opacity:.9}.cart-btn{background:var(--dark)}
 .hero{max-width:1150px;margin:28px auto;padding:55px 28px;border-radius:22px;background:linear-gradient(120deg,#20183f,#6749df);color:white}
-.hero h1{font-size:clamp(32px,5vw,54px);margin:0 0 12px;max-width:650px}.hero p{color:#e5defe;font-size:17px;line-height:1.6;max-width:580px}
+.hero h1{font-size:clamp(32px,5vw,54px);margin:0 0 12px}.hero p{color:#e5defe;font-size:17px;line-height:1.6;max-width:580px}
 .wrap{max-width:1150px;margin:30px auto;padding:0 20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.section-head h2{margin:0;font-size:27px}.tools{display:flex;gap:10px;flex-wrap:wrap}
-input,select,textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;min-width:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap}input,select,textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;min-width:0}
 #search{width:min(260px,100%)}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column}
-.pic{height:170px;background:#eeebff;display:grid;place-items:center;font-size:62px}
-.info{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.category{font-size:11px;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.7px}
-.info h3{margin:0;font-size:17px}.price{font-weight:800;font-size:19px}.info button{width:100%;margin-top:auto}
-.note{color:var(--muted);font-size:13px;line-height:1.5}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:30px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.pic{height:160px;background:#eeebff;display:grid;place-items:center;font-size:62px}
+.info{padding:15px;display:flex;flex-direction:column;gap:9px}.category{font-size:11px;color:var(--accent);font-weight:800;text-transform:uppercase}
+.price{font-weight:800;font-size:19px}.info button{width:100%;margin-top:auto}
+.panel{padding:20px;margin-top:25px}.note{color:var(--muted);font-size:13px;line-height:1.5}
 .cart-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
-.cart-row small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{padding:6px 10px}
-.total{font-size:21px;font-weight:800;text-align:right;margin:18px 0}
-.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkout-grid textarea{grid-column:1/-1;min-height:85px}
-.full{width:100%}.empty{color:var(--muted);padding:12px 0}
-footer{text-align:center;color:var(--muted);padding:35px 15px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:6px 10px}.total{font-size:21px;font-weight:800;text-align:right;margin:18px 0}
+.checkout-grid,.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkout-grid textarea{grid-column:1/-1;min-height:85px}
+.full{width:100%}.empty{color:var(--muted);padding:12px 0}footer{text-align:center;color:var(--muted);padding:35px 15px}
+#adminPage{display:none}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.admin-form button{grid-column:1/-1}
+.admin-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.hidden{display:none!important}
 @media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){nav a{display:none}.hero{margin:16px 12px;padding:35px 22px}.wrap{padding:0 12px}.products{gap:10px}.pic{height:130px}.info{padding:11px}.checkout-grid{grid-template-columns:1fr}.checkout-grid textarea{grid-column:auto}.section-head h2{font-size:23px}}
+@media(max-width:520px){nav a{display:none}.hero{margin:16px 12px;padding:35px 22px}.wrap{padding:0 12px}.products{gap:10px}.pic{height:125px}.checkout-grid,.admin-grid,.admin-form{grid-template-columns:1fr}.checkout-grid textarea,.admin-form button{grid-column:auto}}
 </style>
-</head<link rel="canonical" href="https://sandeepsnr72-hub.github.io/Shopzee/">>
+</head>
 <body>
 <header><div class="nav">
   <div class="logo">Shop<span>Zee</span></div>
-  <nav><a href="#home">Home</a><a href="#products">Products</a><a href="#checkout">Checkout</a></nav>
+  <nav><a href="#home" onclick="showStore()">Home</a><a href="#products" onclick="showStore()">Products</a><a href="#checkout" onclick="showStore()">Checkout</a></nav>
   <button class="cart-btn" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">Cart (<span id="cartCount">0</span>)</button>
 </div></header>
 
-<section class="hero" id="home">
-  <title>ShopZee - Online Shopping Store in India</title>
-<meta name="description" content="ShopZee is your online shopping destination for fashion, electronics, beauty and home products. Shop your favourites with Cash on Delivery.">
-<meta name="keywords" content="ShopZee, online shopping India, fashion, electronics, home products">
-  <p>Discover everyday favourites across fashion, electronics and home essentials. Add products to your cart and place your order on WhatsApp with Cash on Delivery.</p>
-  <a class="btn" href="#products" style="display:inline-block;text-decoration:none">Explore Products</a>
-</section>
-
+<div id="storePage">
+<section class="hero" id="home"><h1>Everything You Love, All in One Place.</h1>
+<p>Discover everyday favourites across fashion, electronics and home essentials. Add products to your cart and place your order on WhatsApp with Cash on Delivery.</p>
+<a class="btn" href="#products" style="display:inline-block;text-decoration:none">Explore Products</a></section>
 <main class="wrap">
-  <section id="products">
-    <div class="section-head">
-      <h2>Featured Products</h2>
-      <div class="tools">
-        <input id="search" type="search" placeholder="Search products..." oninput="renderProducts()">
-        <select id="category" onchange="renderProducts()"><option value="All">All categories</option><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option></select>
-      </div>
-    </div>
-    <p class="note">Demo products are shown below. You can change their names, prices and images in the PRODUCTS list inside this file.</p>
-    <div class="products" id="productsGrid"></div>
-  </section>
-
-  <section class="panel" id="cart">
-    <h2>Your Cart</h2>
-    <div id="cartItems"><p class="empty">Your cart is empty. Add a product to get started.</p></div>
-    <div class="total">Total: ₹<span id="total">0</span></div>
-  </section>
-
-  <section class="panel" id="checkout">
-    <h2>Checkout – Cash on Delivery</h2>
-    <p class="note">Fill in your details. Your order will be sent to ShopZee on WhatsApp. No online payment is collected.</p>
-    <form id="checkoutForm">
-      <div class="checkout-grid">
-        <input id="customerName" placeholder="Your full name" required>
-        <input id="customerPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
-        <input id="customerPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" required>
-        <input value="Cash on Delivery (COD)" readonly aria-label="Payment method">
-        <textarea id="customerAddress" placeholder="Full delivery address (house no., street, area, city)" required></textarea>
-      </div>
-      <button class="full" type="submit" style="margin-top:14px">Place COD Order on WhatsApp</button>
-    </form>
-  </section>
-</main><div style="text-align:center;padding:20px;background:#180d2d;color:white">
-  <a href="about.html" style="color:white;margin:8px">About Us</a>
-  <a href="contact.html" style="color:white;margin:8px">Contact Us</a>
-  <a href="privacy.html" style="color:white;margin:8px">Privacy Policy</a>
-  <a href="return-policy.html" style="color:white;margin:8px">Return Policy</a>
-  <a href="terms.html" style="color:white;margin:8px">Terms & Conditions</a>
+<section id="products"><div class="section-head"><h2>Featured Products</h2><div class="tools">
+<input id="search" type="search" placeholder="Search products..." oninput="renderProducts()">
+<select id="category" onchange="renderProducts()"><option value="All">All categories</option><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option></select>
+</div></div><p class="note" id="productNotice">Products are shown below.</p><div class="products" id="productsGrid"></div></section>
+<section class="panel" id="cart"><h2>Your Cart</h2><div id="cartItems"><p class="empty">Your cart is empty.</p></div><div class="total">Total: ₹<span id="total">0</span></div></section>
+<section class="panel" id="checkout"><h2>Checkout – Cash on Delivery</h2><p class="note">Your order details will be sent to ShopZee on WhatsApp. No online payment is collected.</p>
+<form id="checkoutForm"><div class="checkout-grid">
+<input id="customerName" placeholder="Your full name" required><input id="customerPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
+<input id="customerPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" required><input value="Cash on Delivery (COD)" readonly>
+<textarea id="customerAddress" placeholder="Full delivery address" required></textarea></div>
+<button class="full" type="submit" style="margin-top:14px">Place COD Order on WhatsApp</button></form></section>
+</main>
 </div>
-<footer>© <span id="year"></span> ShopZee. All rights reserved.</footer>
+
+<main class="wrap" id="adminPage">
+<div class="admin-top"><div><h1>ShopZee Admin</h1><p class="note">Manage products in your Supabase database.</p></div><button onclick="showStore()">Back to Store</button></div>
+<section class="panel" id="loginPanel"><h2>Admin Login</h2><p class="note">Sign in using the email and password for your Supabase Auth user.</p>
+<form id="loginForm"><div class="admin-grid"><input id="adminEmail" type="email" placeholder="Admin email" required><input id="adminPassword" type="password" placeholder="Password" required></div><button style="margin-top:12px" type="submit">Sign in</button></form><p id="loginMessage" class="note"></p></section>
+<section class="panel hidden" id="dashboardPanel">
+<div class="admin-top"><h2>Dashboard · Products</h2><button onclick="adminSignOut()">Sign out</button></div>
+<h3 id="formTitle">Add a product</h3>
+<form id="productForm" class="admin-form">
+<input id="pName" placeholder="Product name" required>
+<select id="pCategory"><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option></select>
+<input id="pPrice" type="number" min="0" step="1" placeholder="Price in ₹" required>
+<input id="pEmoji" placeholder="Emoji e.g. 🎒" value="🛍️">
+<button type="submit">Save product</button><button type="button" class="cart-btn" onclick="resetProductForm()">Clear form</button>
+</form><p id="adminMessage" class="note"></p><h3>Current products</h3><div id="adminProducts"></div>
+</section>
+</main>
+<footer>© <span id="year"></span> ShopZee. All rights reserved. · <a href="#admin" onclick="showAdmin()">Admin</a></footer>
 
 <script>
+// 1) Replace these two values with your Supabase Project URL and anon/public key.
+// Supabase Dashboard → Project Settings → API Keys.
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_ANON_PUBLIC_KEY_HERE";
 const STORE = { whatsappNumber: "918383073550", currency: "₹" };
-
-// Edit this list to add your own products.
-// Each product needs: id, name, category, price, emoji.
-const PRODUCTS = [
-  {id:1,name:"Everyday Backpack",category:"Fashion",price:699,emoji:"🎒"},
-  {id:2,name:"Classic Watch",category:"Fashion",price:899,emoji:"⌚"},
-  {id:3,name:"Wireless Earbuds",category:"Electronics",price:1199,emoji:"🎧"},
-  {id:4,name:"Bluetooth Speaker",category:"Electronics",price:999,emoji:"🔊"},
-  {id:5,name:"Desk Lamp",category:"Home",price:549,emoji:"💡"},
-  {id:6,name:"Coffee Mug Set",category:"Home",price:399,emoji:"☕"},
-  {id:7,name:"Skincare Combo",category:"Beauty",price:599,emoji:"🧴"},
-  {id:8,name:"Sunglasses",category:"Fashion",price:449,emoji:"🕶️"}
+const demoProducts = [
+{id:1,name:"Everyday Backpack",category:"Fashion",price:699,emoji:"🎒"},
+{id:2,name:"Classic Watch",category:"Fashion",price:899,emoji:"⌚"},
+{id:3,name:"Wireless Earbuds",category:"Electronics",price:1199,emoji:"🎧"},
+{id:4,name:"Bluetooth Speaker",category:"Electronics",price:999,emoji:"🔊"},
+{id:5,name:"Desk Lamp",category:"Home",price:549,emoji:"💡"},
+{id:6,name:"Coffee Mug Set",category:"Home",price:399,emoji:"☕"},
+{id:7,name:"Skincare Combo",category:"Beauty",price:599,emoji:"🧴"},
+{id:8,name:"Sunglasses",category:"Fashion",price:449,emoji:"🕶️"}
 ];
+let PRODUCTS=[...demoProducts], cart=[], supabase=null, editingId=null, currentAdmin=null;
+const money=n=>Number(n).toLocaleString("en-IN");
+function configReady(){return SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && SUPABASE_ANON_KEY.length>30 && !SUPABASE_ANON_KEY.includes("PASTE_")}
+if(configReady() && window.supabase) supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-let cart = [];
-const money = n => Number(n).toLocaleString("en-IN");
 function renderProducts(){
-  const q=document.getElementById("search").value.trim().toLowerCase();
-  const cat=document.getElementById("category").value;
-  const list=PRODUCTS.filter(p=>(cat==="All"||p.category===cat)&&p.name.toLowerCase().includes(q));
-  document.getElementById("productsGrid").innerHTML=list.length?list.map(p=>`
-    <article class="card">
-      <div class="pic" aria-hidden="true">${p.emoji}</div>
-      <div class="info"><div class="category">${p.category}</div><h3>${p.name}</h3>
-      <div class="price">${STORE.currency}${money(p.price)}</div>
-      <button onclick="addToCart(${p.id})">Add to Cart</button></div>
-    </article>`).join(""):`<p class="empty">No products found.</p>`;
+ const q=document.getElementById("search").value.trim().toLowerCase(),cat=document.getElementById("category").value;
+ const list=PRODUCTS.filter(p=>(cat==="All"||p.category===cat)&&p.name.toLowerCase().includes(q));
+ document.getElementById("productsGrid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${safe(p.emoji||"🛍️")}</div><div class="info"><div class="category">${safe(p.category)}</div><h3>${safe(p.name)}</h3><div class="price">₹${money(p.price)}</div><button onclick="addToCart('${p.id}')">Add to Cart</button></div></article>`).join(""):'<p class="empty">No products found.</p>';
 }
-function addToCart(id){
-  const item=cart.find(x=>x.id===id);
-  if(item)item.qty++;else cart.push({...PRODUCTS.find(p=>p.id===id),qty:1});
-  renderCart();
-}
-function changeQty(id,delta){
-  const item=cart.find(x=>x.id===id);if(!item)return;
-  item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-  renderCart();
-}
-function renderCart(){
-  const count=cart.reduce((s,p)=>s+p.qty,0);
-  const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
-  document.getElementById("cartCount").textContent=count;
-  document.getElementById("total").textContent=money(total);
-  document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`
-    <div class="cart-row"><div><strong>${p.name}</strong><small>${STORE.currency}${money(p.price)} each</small></div>
-    <div class="qty"><button type="button" onclick="changeQty(${p.id},-1)">−</button><strong>${p.qty}</strong><button type="button" onclick="changeQty(${p.id},1)">+</button></div>
-    <strong>${STORE.currency}${money(p.price*p.qty)}</strong></div>`).join(""):`<p class="empty">Your cart is empty. Add a product to get started.</p>`;
-}
-document.getElementById("checkoutForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  if(!cart.length){alert("Please add at least one product to your cart.");return;}
-  const name=document.getElementById("customerName").value.trim();
-  const phone=document.getElementById("customerPhone").value.replace(/\D/g,"");
-  const pin=document.getElementById("customerPin").value.replace(/\D/g,"");
-  const address=document.getElementById("customerAddress").value.trim();
-  if(!/^[0-9]{10}$/.test(phone)){alert("Please enter a valid 10-digit mobile number.");return;}
-  if(!/^[0-9]{6}$/.test(pin)){alert("Please enter a valid 6-digit PIN code.");return;}
-  const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
-  const lines=cart.map(p=>`• ${p.name} x ${p.qty} = ${STORE.currency}${money(p.price*p.qty)}`).join("\n");
-  const message=`Hello ShopZee! I want to place a Cash on Delivery order.\n\nCustomer: ${name}\nPhone: ${phone}\nPIN code: ${pin}\nAddress: ${address}\n\nORDER:\n${lines}\n\nTotal: ${STORE.currency}${money(total)}\nPayment: Cash on Delivery`;
-  const url=`https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(message)}`;
-  window.open(url,"_blank","noopener");
-});
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addToCart(id){const p=PRODUCTS.find(x=>String(x.id)===String(id));if(!p)return;const item=cart.find(x=>String(x.id)===String(id));if(item)item.qty++;else cart.push({...p,qty:1});renderCart()}
+function changeQty(id,d){const x=cart.find(p=>String(p.id)===String(id));if(!x)return;x.qty+=d;if(x.qty<=0)cart=cart.filter(p=>String(p.id)!==String(id));renderCart()}
+function renderCart(){document.getElementById("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);document.getElementById("total").textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`<div class="cart-row"><div><strong>${safe(p.name)}</strong><br><small>₹${money(p.price)} each</small></div><div class="qty"><button type="button" onclick="changeQty('${p.id}',-1)">−</button><strong>${p.qty}</strong><button type="button" onclick="changeQty('${p.id}',1)">+</button></div><strong>₹${money(p.price*p.qty)}</strong></div>`).join(""):'<p class="empty">Your cart is empty.</p>'}
+document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("Please add a product first.");return}const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.replace(/\D/g,""),pin=document.getElementById("customerPin").value.replace(/\D/g,""),address=document.getElementById("customerAddress").value.trim();if(!/^[0-9]{10}$/.test(phone)||!/^[0-9]{6}$/.test(pin)){alert("Enter a valid 10-digit phone number and 6-digit PIN code.");return}const total=cart.reduce((s,p)=>s+p.price*p.qty,0),lines=cart.map(p=>`• ${p.name} x ${p.qty} = ₹${money(p.price*p.qty)}`).join("\n");const msg=`Hello ShopZee! COD order:\nCustomer: ${name}\nPhone: ${phone}\nPIN: ${pin}\nAddress: ${address}\n\n${lines}\nTotal: ₹${money(total)}\nPayment: COD`;window.open(`https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(msg)}`,"_blank","noopener")});
+
+function showAdmin(){document.getElementById("storePage").style.display="none";document.getElementById("adminPage").style.display="block";location.hash="admin";if(!supabase)document.getElementById("loginMessage").textContent="Add your Supabase Project URL and anon/public key in this file first."}
+function showStore(){document.getElementById("adminPage").style.display="none";document.getElementById("storePage").style.display="block";location.hash="home"}
+window.addEventListener("hashchange",()=>{if(location.hash==="#admin")showAdmin();else showStore()});
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!supabase){document.getElementById("loginMessage").textContent="Supabase setup is incomplete. Add Project URL and anon/public key.";return}const {data,error}=await supabase.auth.signInWithPassword({email:document.getElementById("adminEmail").value.trim(),password:document.getElementById("adminPassword").value});if(error){document.getElementById("loginMessage").textContent=error.message;return}const check=await supabase.from("admin_users").select("user_id").eq("user_id",data.user.id).maybeSingle();if(check.error||!check.data){await supabase.auth.signOut();document.getElementById("loginMessage").textContent="This account is not registered as a ShopZee admin.";return}currentAdmin=data.user;document.getElementById("loginPanel").classList.add("hidden");document.getElementById("dashboardPanel").classList.remove("hidden");await loadAdminProducts()});
+async function adminSignOut(){if(supabase)await supabase.auth.signOut();currentAdmin=null;document.getElementById("dashboardPanel").classList.add("hidden");document.getElementById("loginPanel").classList.remove("hidden")}
+async function loadAdminProducts(){const {data,error}=await supabase.from("products").select("*").order("created_at",{ascending:false});if(error){document.getElementById("adminMessage").textContent=error.message;return}PRODUCTS=data||[];renderProducts();renderAdminProducts()}
+function renderAdminProducts(){document.getElementById("adminProducts").innerHTML=PRODUCTS.length?PRODUCTS.map(p=>`<div class="admin-item"><span><strong>${safe(p.name)}</strong><br><small>${safe(p.category)} · ₹${money(p.price)}</small></span><span><button onclick="editProduct('${p.id}')">Edit</button> <button class="cart-btn" onclick="deleteProduct('${p.id}')">Delete</button></span></div>`).join(""):'<p class="empty">No products yet. Add your first product above.</p>'}
+document.getElementById("productForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentAdmin)return;const item={name:document.getElementById("pName").value.trim(),category:document.getElementById("pCategory").value,price:Number(document.getElementById("pPrice").value),emoji:document.getElementById("pEmoji").value.trim()||"🛍️"};let result;if(editingId)result=await supabase.from("products").update(item).eq("id",editingId);else result=await supabase.from("products").insert(item);document.getElementById("adminMessage").textContent=result.error?result.error.message:"Product saved successfully.";if(!result.error){resetProductForm();await loadAdminProducts()}});
+function editProduct(id){const p=PRODUCTS.find(x=>String(x.id)===String(id));if(!p)return;editingId=id;document.getElementById("formTitle").textContent="Edit product";document.getElementById("pName").value=p.name;document.getElementById("pCategory").value=p.category;document.getElementById("pPrice").value=p.price;document.getElementById("pEmoji").value=p.emoji||"🛍️";window.scrollTo({top:0,behavior:"smooth"})}
+async function deleteProduct(id){if(!confirm("Delete this product?"))return;const {error}=await supabase.from("products").delete().eq("id",id);document.getElementById("adminMessage").textContent=error?error.message:"Product deleted.";if(!error)await loadAdminProducts()}
+function resetProductForm(){editingId=null;document.getElementById("productForm").reset();document.getElementById("pEmoji").value="🛍️";document.getElementById("formTitle").textContent="Add a product"}
 document.getElementById("year").textContent=new Date().getFullYear();
 renderProducts();renderCart();
+if(location.hash==="#admin")showAdmin();
+if(supabase)supabase.from("products").select("*").order("created_at",{ascending:false}).then(({data,error})=>{if(!error&&data&&data.length){PRODUCTS=data;renderProducts()}});
 </script>
 </body>
 </html>
